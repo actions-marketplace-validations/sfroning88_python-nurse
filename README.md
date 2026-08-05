@@ -63,7 +63,7 @@ Replace `OWNER` with your GitHub username or org (e.g. `seanfroning/python-nurse
     app-path: apps/worker
     github-token: ${{ secrets.GITHUB_TOKEN }}
     score-preset: structure   # structure-heavy (Vulture/Radon/Bandit) or quality (Ruff/SQLFluff/MarkdownLint)
-    # images-base-url: "https://..."  # optional: override if forking (nurse reaction images)
+    # images-base-url: optional; auto-resolves from the action repo; set when forking
 ```
 
 ### With path filtering (monorepo)
@@ -76,7 +76,7 @@ See [examples/monorepo-workflow.yml](examples/monorepo-workflow.yml) for a full 
 | ----- | ------- | ----------- |
 | `app-path` | *(required)* | Path to the Python app relative to repo root (e.g. `apps/backend`) |
 | `github-token` | *(required)* | GitHub token for posting PR comments |
-| `python-version` | `3.11` | Python version to use |
+| `python-version` | `3.13` | Python version to use |
 | `base-ref` | `github.base_ref` or `main` | Base branch to diff against |
 | `head-sha` | `github.event.pull_request.head.sha` or `github.sha` | Head commit SHA |
 | `ruff-enabled` | `true` | Run Ruff (lint + style) |
@@ -91,7 +91,7 @@ See [examples/monorepo-workflow.yml](examples/monorepo-workflow.yml) for a full 
 | `install-dependencies` | `true` | Install project `requirements.txt` before analysis |
 | `post-comment` | `true` | Post results as a PR comment |
 | `score-preset` | `balanced` | Scoring weights: `balanced` (equal, extra to structure), `structure` (Vulture/Radon/Bandit heavy), `quality` (Ruff/SQLFluff/MarkdownLint heavy) |
-| `images-base-url` | *(see default)* | Base URL for nurse reaction images in PR comments; override if forking |
+| `images-base-url` | *(auto)* | Base URL for nurse reaction images. Auto-resolves from the action repo; set explicitly when forking (e.g. `https://raw.githubusercontent.com/YOUR_ORG/python-nurse/main/assets/nurses`) |
 
 ## Outputs
 
